@@ -1,4 +1,3 @@
-
 import json
 from datetime import datetime, timezone
 
@@ -64,10 +63,10 @@ def create_analysis(
 ):
     language = request.language.lower()
 
-    if language != "python":
+    if language not in ("python", "java"):
         raise HTTPException(
             status_code=400,
-            detail="Currently supported language: Python"
+            detail="Currently supported languages: Python and Java"
         )
 
     result = analyze_code(language, request.source_code)
